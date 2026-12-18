@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daniel Tsado – Digital Portfolio</title>
+<meta name="claude:search" content="A professional digital portfolio for an informatics graduate and data professional. It has an about section with a career route line, project case studies on cloud data pipelines, Microsoft 365 automation, a cybersecurity incident analysis and SQL query optimization, plus skills, a résumé summary and contact links. Clean, railway-signal inspired design with blue, amber and green accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6F8; --surface:#FFFFFF; --ink:#13263A; --muted:#536273; --line:#D5DCE3;
+  --signal:#C98A00; --track:#2E7A57; --blue:#1F4F7A; --chip:#E8EEF3;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A25; --surface:#162433; --ink:#E6EDF3; --muted:#9FB0C0; --line:#2A3B4D;
+    --signal:#E8B23A; --track:#5BBE8E; --blue:#7FB3E0; --chip:#1E3043;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A25; --surface:#162433; --ink:#E6EDF3; --muted:#9FB0C0; --line:#2A3B4D;
+  --signal:#E8B23A; --track:#5BBE8E; --blue:#7FB3E0; --chip:#1E3043;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Literata",Georgia,"Times New Roman",serif;font-size:1.0625rem;line-height:1.7}
+h1,h2,h3,nav,.sans{font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .in{max-width:1080px;margin:0 auto;padding:.7rem 1.25rem;display:flex;align-items:center;gap:1rem;justify-content:space-between}
+.mark{font-family:"Archivo",sans-serif;font-weight:800;font-stretch:118%;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.1rem;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:500}
+nav a:hover{color:var(--ink)}
+@media (max-width:720px){
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 100px)}
+  .top .in{flex-wrap:wrap;gap:.25rem}
+  nav{width:100%;overflow-x:auto}
+  nav ul{flex-wrap:nowrap;gap:1rem}
+  nav a{white-space:nowrap;font-size:.9rem}
+}
+.hero-cta{margin:0 0 2.75rem}
+.legend{font-family:"Archivo",sans-serif;font-size:.85rem;color:var(--muted);margin:1.4rem 0 0;display:flex;flex-wrap:wrap;gap:1.2rem}
+.legend span::before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.4rem;vertical-align:-.05rem;border:3px solid var(--blue)}
+.legend .b::before{border-color:var(--signal)}
+.legend .c::before{border-color:var(--track)}
+
+main{max-width:1080px;margin:0 auto;padding:0 1.25rem 4rem}
+section{padding:3.5rem 0 1rem}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:750;font-stretch:112%;letter-spacing:-.015em;margin:0 0 1.25rem;line-height:1.15}
+h3{font-size:1.25rem;font-weight:700;margin:0 0 .4rem;line-height:1.25}
+p{margin:0 0 1rem;max-width:68ch}
+
+/* Hero: the route line */
+.hero{padding:4rem 0 2rem}
+.hero h1{font-size:clamp(2.6rem,7vw,4.8rem);font-weight:800;font-stretch:125%;letter-spacing:-.03em;line-height:.98;margin:0 0 1rem}
+.hero .lede{font-size:1.25rem;color:var(--muted);max-width:52ch;margin-bottom:1.5rem}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);position:relative;counter-reset:none}
+.route::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:6px;border-radius:3px;
+  background:var(--line)}
+.route li{position:relative;padding:2.1rem .6rem 0 0}
+.route li::before{content:"";position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;
+  background:var(--surface);border:5px solid var(--blue)}
+.route li:nth-child(3)::before{border-color:var(--signal)}
+.route li:nth-child(n+5)::before{border-color:var(--track)}
+.route .yr{font-family:"Archivo",sans-serif;font-weight:700;font-size:.95rem;display:block}
+.route .st{font-size:.92rem;color:var(--muted);line-height:1.45;display:block}
+@media (max-width:760px){
+  .route{grid-template-columns:1fr;gap:1.1rem;padding-left:2.4rem}
+  .route::before{left:9px;right:auto;top:8px;bottom:8px;width:6px;height:auto;
+    background:var(--line)}
+  .route li{padding:0}
+  .route li::before{left:-2.4rem;top:2px}
+}
+
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:2.5rem}
+.facts{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--track);padding:1.25rem 1.4rem;border-radius:6px;align-self:start}
+.facts dl{margin:0}
+.facts dt{font-family:"Archivo",sans-serif;font-weight:700;font-size:.9rem;margin-top:.8rem}
+.facts dt:first-child{margin-top:0}
+.facts dd{margin:0;color:var(--muted);font-size:.98rem}
+@media (max-width:820px){.about{grid-template-columns:1fr}}
+
+/* Projects */
+.project{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding:2rem 0;border-top:1px solid var(--line)}
+.project:first-of-type{border-top:0}
+.project .meta{font-family:"Archivo",sans-serif;font-size:.9rem;color:var(--muted);margin-bottom:.8rem}
+.project h4{font-family:"Archivo",sans-serif;font-size:.98rem;margin:1rem 0 .25rem;font-weight:700}
+.project ul{margin:.2rem 0 0;padding-left:1.15rem}
+.project li{margin:.2rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 0;padding:0;list-style:none}
+.project .chips{padding-left:0}
+.chips li{font-family:"Archivo",sans-serif;font-size:.85rem;background:var(--chip);padding:.2rem .6rem;border-radius:999px;margin:0}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem;align-self:start}
+figcaption{font-family:"Archivo",sans-serif;font-size:.85rem;color:var(--muted);margin-top:.6rem}
+.diag text{font-family:"Archivo",Arial,sans-serif;fill:var(--ink)}
+.diag .box{fill:var(--chip);stroke:var(--line)}
+.diag .aws{stroke:var(--signal);stroke-width:2}
+.diag .az{stroke:var(--blue);stroke-width:2}
+.diag .ok{stroke:var(--track);stroke-width:2}
+.diag .wire{stroke:var(--muted);stroke-width:1.6;fill:none;marker-end:url(#arr)}
+.diag .ah{fill:var(--muted)}
+.diag .lab{fill:var(--muted);font-size:12px}
+@media (max-width:820px){.project{grid-template-columns:1fr}}
+@media (min-width:821px){.project figure{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px)}}
+
+.capnote{background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:1rem 1.25rem;color:var(--muted);font-size:.98rem;margin-top:1rem}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.skills h3{font-size:1.05rem}
+
+/* Résumé */
+.cv{display:grid;grid-template-columns:1.5fr 1fr;gap:2.5rem}
+.cv ol{list-style:none;margin:0;padding:0;border-left:3px solid var(--line)}
+.cv ol li{padding:0 0 1.1rem 1.2rem;position:relative}
+.cv ol li::before{content:"";position:absolute;left:-8px;top:.55rem;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
+.cv .role{font-family:"Archivo",sans-serif;font-weight:700;display:block;line-height:1.35}
+.cv .org{color:var(--muted);font-size:.95rem;display:block}
+@media (max-width:820px){.cv{grid-template-columns:1fr}}
+
+.btn{display:inline-block;font-family:"Archivo",sans-serif;font-weight:700;text-decoration:none;
+  background:var(--blue);color:var(--surface);padding:.65rem 1.1rem;border-radius:6px;margin:.3rem .5rem .3rem 0}
+.btn.alt{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+footer{max-width:1080px;margin:0 auto;padding:2rem 1.25rem 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="mark" href="#top">Daniel Tsado</a>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#resume">Résumé</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <h1 id="h1">Daniel Tsado</h1>
+    <p class="lede">Data and cloud professional. I turn manual, document-heavy processes into reliable data systems, from railway operations in Nigeria to pharmaceutical regulatory work in Canada.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#projects">See my projects</a>
+      <a class="btn alt" href="#contact">Get in touch</a>
+    </div>
+    <ol class="route" aria-label="Career route">
+      <li><span class="yr">2013</span><span class="st">Confidential Secretary and IT Technician, Nigerian Railway Corporation</span></li>
+      <li><span class="yr">2018</span><span class="st">Motive Power Officer, locomotive maintenance and fuel records</span></li>
+      <li><span class="yr">2021</span><span class="st">Founded HarmoniousTech Solutions, ICT training and services</span></li>
+      <li><span class="yr">2023</span><span class="st">Head, Control and Signaling Unit, Abuja</span></li>
+      <li><span class="yr">2025</span><span class="st">Toronto: Master’s in Informatics at Northeastern</span></li>
+      <li><span class="yr">2026</span><span class="st">AI and analytics in pharmaceutical regulatory affairs</span></li>
+    </ol>
+    <p class="legend" aria-hidden="true"><span class="a">Railway career</span><span class="b">Own business</span><span class="c">Canada</span></p>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About me</h2>
+    <div class="about">
+      <div>
+        <p>I spent thirteen years in Nigeria working across very different parts of a railway: IT support and executive administration, locomotive maintenance and fuel control, and finally leading the unit that supervises train operations and signaling. Along the way I coordinated international contractors, processed invoices in SAP, and led on-site assessment of a dual-fuel locomotive retrofit trial. I also founded an ICT business that trained more than thirty people a month.</p>
+        <p>That work taught me how much depends on accurate records and clear coordination. I came to Northeastern to build the technical depth to fix those problems with data. During the Master of Professional Studies in Informatics, concentrating in Cloud Computing Applications and Management, I built cloud pipelines on AWS and Azure, automated workflows in Microsoft 365, and analyzed security incidents. I now work in AI and analytics within pharmaceutical regulatory affairs, building automated data solutions on Databricks.</p>
+        <p>My goal is a data engineering or analytics role where I can design systems that people trust, especially in regulated industries where traceability matters.</p>
+      </div>
+      <div class="facts">
+        <dl>
+          <dt>Education</dt>
+          <dd>MPS Informatics, Northeastern University, 2026 (GPA 3.93/4.0)<br>MSc Information Technology, National Open University of Nigeria (CGPA 4.52/5.0)<br>BSc Computer Science, IBB University</dd>
+          <dt>Based in</dt>
+          <dd>Toronto, Ontario</dd>
+          <dt>Looking for</dt>
+          <dd>Data engineering, analytics, BI and automation roles</dd>
+          <dt>Memberships</dt>
+          <dd>Computer Professionals Registration Council of Nigeria (CPN); Nigeria Computer Society (NCS)</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="proj-h">
+    <h2 id="proj-h">Project samples</h2>
+
+    <article class="project" id="cloud">
+      <div>
+        <h3>Cloud data pipelines on AWS, rebuilt on Azure</h3>
+        <p class="meta">Northeastern coursework, Cloud Computing Applications and Management</p>
+        <p>I built data and analytics solutions on AWS, covering database deployment, access control, ETL and monitoring, then rebuilt the same solutions on Microsoft Azure to compare how each platform handles the same problem.</p>
+        <h4>My role</h4>
+        <p>Designed and built each solution end to end: provisioning, security, pipelines, querying and monitoring.</p>
+        <h4>Skills demonstrated</h4>
+        <ul class="chips"><li>AWS RDS</li><li>IAM</li><li>Glue</li><li>Athena</li><li>Redshift</li><li>CloudWatch</li><li>Azure Data Factory</li><li>Synapse Analytics</li><li>Blob Storage</li><li>SQL</li></ul>
+        <h4>What I learned</h4>
+        <p>Rebuilding a working system on a second cloud showed me which design decisions were about the problem and which were about the platform. Access management, for example, maps cleanly between IAM and Azure roles, while orchestration and connectors differ more than the documentation suggests.</p>
+      </div>
+      <figure>
+        <svg class="diag" viewBox="0 0 520 300" role="img" aria-labelledby="cloud-t">
+          <title id="cloud-t">The same pipeline on AWS and on Azure: storage, ETL, warehouse and monitoring</title>
+          <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+          <text x="10" y="22" font-weight="700" font-size="14">AWS</text>
+          <rect class="box aws" x="10" y="34" width="110" height="46" rx="6"/><text x="65" y="62" text-anchor="middle" font-size="13">RDS / S3</text>
+          <rect class="box aws" x="140" y="34" width="110" height="46" rx="6"/><text x="195" y="62" text-anchor="middle" font-size="13">Glue ETL</text>
+          <rect class="box aws" x="270" y="34" width="110" height="46" rx="6"/><text x="325" y="62" text-anchor="middle" font-size="13">Redshift</text>
+          <rect class="box aws" x="400" y="34" width="110" height="46" rx="6"/><text x="455" y="62" text-anchor="middle" font-size="13">Athena</text>
+          <path class="wire" d="M120 57h20"/><path class="wire" d="M250 57h20"/><path class="wire" d="M380 57h20"/>
+          <rect class="box aws" x="140" y="96" width="240" height="30" rx="6"/><text x="260" y="116" text-anchor="middle" font-size="12">IAM roles and CloudWatch monitoring</text>
+          <text x="10" y="172" font-weight="700" font-size="14">Azure</text>
+          <rect class="box az" x="10" y="184" width="110" height="46" rx="6"/><text x="65" y="212" text-anchor="middle" font-size="13">Blob Storage</text>
+          <rect class="box az" x="140" y="184" width="110" height="46" rx="6"/><text x="195" y="212" text-anchor="middle" font-size="13">Data Factory</text>
+          <rect class="box az" x="270" y="184" width="110" height="46" rx="6"/><text x="325" y="212" text-anchor="middle" font-size="13">Synapse</text>
+          <rect class="box az" x="400" y="184" width="110" height="46" rx="6"/><text x="455" y="212" text-anchor="middle" font-size="13">SQL queries</text>
+          <path class="wire" d="M120 207h20"/><path class="wire" d="M250 207h20"/><path class="wire" d="M380 207h20"/>
+          <rect class="box az" x="140" y="246" width="240" height="30" rx="6"/><text x="260" y="266" text-anchor="middle" font-size="12">Role-based access and monitoring</text>
+        </svg>
+        <figcaption>Architecture overview: one pipeline design, built on two clouds.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project" id="automation">
+      <div>
+        <h3>Microsoft 365 automation for Eva’s Initiatives</h3>
+        <p class="meta">Northeastern project with a community organization</p>
+        <p>A privacy-sensitive community organization relied on manual, repetitive administrative work. I designed and built automation in Microsoft 365 to reduce that work while protecting sensitive information.</p>
+        <h4>My role</h4>
+        <ul>
+          <li>Built six Power Automate workflows on SharePoint and Microsoft 365.</li>
+          <li>Built Power BI dashboards and SharePoint trackers to give staff a clear view of their work.</li>
+          <li>Configured Microsoft Copilot with prompt templates and quality checks.</li>
+          <li>Wrote standard operating procedures and checklists, delivered in a report of more than 70 pages.</li>
+        </ul>
+        <h4>Skills demonstrated</h4>
+        <ul class="chips"><li>Power Automate</li><li>Power BI</li><li>SharePoint</li><li>Microsoft Copilot</li><li>Process analysis</li><li>Documentation</li><li>Privacy by design</li></ul>
+        <h4>What I learned</h4>
+        <p>Automation only helps if people can trust and maintain it. The procedures and checks mattered as much as the workflows, and designing for privacy from the start shaped every choice about what data each flow could touch.</p>
+      </div>
+      <figure>
+        <svg class="diag" viewBox="0 0 520 250" role="img" aria-labelledby="auto-t">
+          <title id="auto-t">Workflow pattern: a request arrives, is validated, routed for approval, recorded in SharePoint and the requester is notified</title>
+          <rect class="box ok" x="10" y="30" width="140" height="50" rx="6"/><text x="80" y="60" text-anchor="middle" font-size="13">Form or email</text>
+          <rect class="box ok" x="190" y="30" width="140" height="50" rx="6"/><text x="260" y="60" text-anchor="middle" font-size="13">Validate fields</text>
+          <rect class="box ok" x="370" y="30" width="140" height="50" rx="6"/><text x="440" y="60" text-anchor="middle" font-size="13">Route to approver</text>
+          <path class="wire" d="M150 55h40"/><path class="wire" d="M330 55h40"/><path class="wire" d="M440 80v50"/>
+          <rect class="box ok" x="370" y="130" width="140" height="50" rx="6"/><text x="440" y="160" text-anchor="middle" font-size="13">SharePoint record</text>
+          <rect class="box ok" x="190" y="130" width="140" height="50" rx="6"/><text x="260" y="160" text-anchor="middle" font-size="13">Notify requester</text>
+          <rect class="box ok" x="10" y="130" width="140" height="50" rx="6"/><text x="80" y="160" text-anchor="middle" font-size="13">Audit and SOP</text>
+          <path class="wire" d="M370 155h-40"/><path class="wire" d="M190 155h-40"/>
+          <text class="lab" x="260" y="225" text-anchor="middle">Illustrative pattern shared by the workflows</text>
+        </svg>
+        <figcaption>The common shape of the six workflows.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project" id="security">
+      <div>
+        <h3>Incident analysis: the 2023 MGM Resorts cyberattack</h3>
+        <p class="meta">ITC 6300, Foundations of Information Security</p>
+        <p>A final project report analyzing how the 2023 attack on MGM Resorts unfolded, from a reported social-engineering call to the IT help desk through to widespread operational disruption, and what controls could have reduced the impact.</p>
+        <h4>My role</h4>
+        <p>Researched the incident from public sources, mapped the attack stages, assessed the control failures and wrote recommendations.</p>
+        <h4>Skills demonstrated</h4>
+        <ul class="chips"><li>Threat analysis</li><li>Identity and access management</li><li>Incident response</li><li>Risk assessment</li><li>Technical writing</li></ul>
+        <h4>What I learned</h4>
+        <p>The weakest point was a process, not a technology: identity verification at the help desk. It changed how I think about security in the systems I build, with access, verification and audit trails designed in from the start.</p>
+      </div>
+      <figure>
+        <svg class="diag" viewBox="0 0 520 230" role="img" aria-labelledby="sec-t">
+          <title id="sec-t">Attack stages: social engineering, credential access, privilege escalation, ransomware disruption, response</title>
+          <g font-size="13">
+            <rect class="box aws" x="10" y="20" width="300" height="34" rx="6"/><text x="22" y="42">1. Social engineering at the help desk</text>
+            <rect class="box aws" x="40" y="64" width="300" height="34" rx="6"/><text x="52" y="86">2. Credential and access takeover</text>
+            <rect class="box aws" x="70" y="108" width="300" height="34" rx="6"/><text x="82" y="130">3. Privilege escalation</text>
+            <rect class="box aws" x="100" y="152" width="300" height="34" rx="6"/><text x="112" y="174">4. Ransomware and outage</text>
+            <rect class="box ok" x="130" y="196" width="300" height="30" rx="6"/><text x="142" y="216">5. Response and lessons</text>
+          </g>
+        </svg>
+        <figcaption>Attack stages as analyzed in the report.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project" id="sql">
+      <div>
+        <h3>SQL Server query optimization</h3>
+        <p class="meta">BSc Computer Science final project, IBB University</p>
+        <p>A study of database performance in SQL Server: reading execution plans to find where slow queries spend their time, then improving them through indexing and query design.</p>
+        <h4>My role</h4>
+        <p>Designed the test database and queries, analyzed execution plans with SQL Plan Explorer, applied optimizations and compared results.</p>
+        <h4>Skills demonstrated</h4>
+        <ul class="chips"><li>SQL Server</li><li>Execution plans</li><li>SQL Plan Explorer</li><li>Indexing</li><li>Query tuning</li></ul>
+        <h4>What I learned</h4>
+        <p>Performance work starts with measurement, not guesses. I still begin every slow-query problem the same way, whether in SQL Server or Spark: find the expensive step, then change one thing at a time.</p>
+      </div>
+      <figure>
+        <svg class="diag" viewBox="0 0 520 220" role="img" aria-labelledby="sql-t">
+          <title id="sql-t">Execution plan comparison: a table scan replaced by an index seek</title>
+          <text x="10" y="22" font-weight="700" font-size="14">Before</text>
+          <rect class="box aws" x="10" y="34" width="150" height="40" rx="6"/><text x="85" y="59" text-anchor="middle" font-size="13">Table scan</text>
+          <rect class="box" x="190" y="34" width="150" height="40" rx="6"/><text x="265" y="59" text-anchor="middle" font-size="13">Sort</text>
+          <rect class="box" x="370" y="34" width="140" height="40" rx="6"/><text x="440" y="59" text-anchor="middle" font-size="13">Result</text>
+          <path class="wire" d="M160 54h30"/><path class="wire" d="M340 54h30"/>
+          <text x="10" y="122" font-weight="700" font-size="14">After</text>
+          <rect class="box ok" x="10" y="134" width="150" height="40" rx="6"/><text x="85" y="159" text-anchor="middle" font-size="13">Index seek</text>
+          <rect class="box" x="190" y="134" width="150" height="40" rx="6"/><text x="265" y="159" text-anchor="middle" font-size="13">Key lookup</text>
+          <rect class="box" x="370" y="134" width="140" height="40" rx="6"/><text x="440" y="159" text-anchor="middle" font-size="13">Result</text>
+          <path class="wire" d="M160 154h30"/><path class="wire" d="M340 154h30"/>
+          <text class="lab" x="260" y="205" text-anchor="middle">Illustrative plan shapes</text>
+        </svg>
+        <figcaption>The kind of plan change the project focused on.</figcaption>
+      </figure>
+    </article>
+
+    <p class="capnote">My capstone was an industry-sponsored project. Its details are confidential under the sponsor’s agreement and are not shown here.</p>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills and achievements</h2>
+    <div class="skills">
+      <div><h3>Data engineering</h3><p>SQL, Python, PySpark, Spark SQL, Delta Lake, ETL and ELT pipelines, data validation and reconciliation, regression testing, audit trails, data modelling and ERDs</p></div>
+      <div><h3>Databricks platform</h3><p>Notebooks, jobs and scheduling, SQL warehouses, Unity Catalog and access grants, service principals, Databricks Apps, Databricks Asset Bundles and CLI deployment across environments</p></div>
+      <div><h3>AI and document automation</h3><p>LLM-based and vision-based extraction from emails and PDFs, RAG and agentic workflows, Azure AI Document Intelligence, Microsoft Graph API, REST APIs and JSON, MLflow, Streamlit, Claude Code</p></div>
+      <div><h3>Cloud</h3><p>AWS (RDS, IAM, Glue, Athena, Redshift, CloudWatch), Azure (Data Factory, Synapse Analytics, Blob Storage), Git and Azure DevOps Repos</p></div>
+      <div><h3>Analytics and automation</h3><p>Power BI, Tableau, Excel, Power Automate, Power Apps, SharePoint, Microsoft Copilot, KPI dashboards and automated reporting</p></div>
+      <div><h3>Business and project</h3><p>MS Project, PMBOK principles, SAP, TrackWise QMS, RIMS, requirements gathering, technical and support documentation, SOPs, stakeholder coordination, user training</p></div>
+      <div><h3>Achievements</h3><p>GPA 3.93/4.0 in the MPS Informatics program. Founded and ran a registered ICT business training 30+ people a month. Led on-site assessment of a 2024 locomotive dual-fuel retrofit trial.</p></div>
+    </div>
+  </section>
+
+  <section id="resume" aria-labelledby="cv-h">
+    <h2 id="cv-h">Résumé</h2>
+    <div class="cv">
+      <ol aria-label="Experience">
+        <li><span class="role">ST-Intern, AI and Analytics</span><span class="org">Apotex Inc., Global Regulatory Affairs, Toronto, 2026</span></li>
+        <li><span class="role">Student Tutor, Informatics</span><span class="org">Northeastern University, Toronto, 2026</span></li>
+        <li><span class="role">Student Warehouse Associate</span><span class="org">Cardinal Health Canada, 2025–2026</span></li>
+        <li><span class="role">Founder and Principal Consultant</span><span class="org">HarmoniousTech Solutions, Minna, 2021–2024</span></li>
+        <li><span class="role">Power Controller, Head of Control and Signaling Unit</span><span class="org">Nigerian Railway Corporation, Abuja, 2023–2024</span></li>
+        <li><span class="role">Motive Power Officer</span><span class="org">Nigerian Railway Corporation, 2018–2023</span></li>
+        <li><span class="role">Confidential Secretary and IT Technician</span><span class="org">Nigerian Railway Corporation, Minna, 2013–2018</span></li>
+      </ol>
+      <div>
+        <p>The full résumé, with detailed responsibilities and results, is available on request.</p>
+        <a class="btn" href="mailto:tsado.d@northeastern.edu?subject=R%C3%A9sum%C3%A9%20request">Request my résumé</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <p>I’m open to data engineering, analytics and automation roles in the Toronto area. The quickest way to reach me is by email or LinkedIn.</p>
+    <a class="btn" href="mailto:tsado.d@northeastern.edu">Email tsado.d@northeastern.edu</a>
+    <a class="btn alt" href="https://www.linkedin.com/in/daniel-tsado" target="_blank" rel="noopener">View my LinkedIn profile</a>
+  </section>
+</main>
+<footer>© 2026 Daniel Tsado</footer>
+</body>
+</html>
